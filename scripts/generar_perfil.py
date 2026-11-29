@@ -7,7 +7,7 @@ Genera las dos partes vivas del README de perfil:
   2. El bloque de ÚLTIMOS DESPLIEGUES dentro del README, entre los
      marcadores <!-- INICIO:DESPLIEGUES --> y <!-- FIN:DESPLIEGUES -->
 
-Se ejecuta solo desde .github/workflows/actualizar-perfil.yml, a diario.
+Se ejecuta solo desde .github/workflows/actualizar-perfil.yml, los lunes.
 No necesita token propio: usa el GITHUB_TOKEN que la Action ya provee.
 
 Nota de diseño: el panel NO muestra estrellas ni seguidores. Con un perfil
