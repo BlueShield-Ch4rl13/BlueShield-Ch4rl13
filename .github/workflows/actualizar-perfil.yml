@@ -1,10 +1,10 @@
 name: Actualizar perfil
 
 # Regenera las dos partes vivas del README: el panel de estado y la lista
-# de ultimos despliegues. Diario a las 06:00 UTC y a demanda.
+# de ultimos despliegues. Los lunes a las 06:00 UTC y a demanda.
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 6 * * 1"   # los lunes: el contador de 30 dias cambia a diario y generaba un commit al dia
   workflow_dispatch:
   push:
     branches: [main]
@@ -48,7 +48,7 @@ jobs:
           git commit -m "actualiza estado del puesto y ultimos despliegues"
           # Si main avanzó mientras tanto, se reaplica encima. Sin -X theirs: con
           # él, un README generado antes de fusionar un PR deshacía ese PR. Si hay
-          # conflicto no se publica; la siguiente ejecución (cada día a las 06:00
+          # conflicto no se publica; la siguiente ejecución (el lunes a las 06:00
           # UTC, o a mano) lo regenera ya sobre el README nuevo.
           if ! git pull --rebase origin main; then
             git rebase --abort
